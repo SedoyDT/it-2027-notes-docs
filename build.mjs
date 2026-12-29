@@ -6,7 +6,7 @@ for(const [name,body] of Object.entries(notes)){
   for(const [,link] of body.matchAll(/\[\[(.*?)\]\]/g))
     if(!Object.hasOwn(notes,link)) throw Error(name+' → '+link)
 }
-if(!notes.Проекты) throw Error('Нет главной заметки')
+if(!notes["IT 2027"]) throw Error('Нет главной заметки')
 mkdirSync("docs",{recursive:true})
 writeFileSync('docs/data.js','const notes = '+JSON.stringify(notes,null,2)+';\n')
 for (const f of ['index.html','app.js','style.css','code.css','mermaid.min.js']) writeFileSync('docs/'+f,readFileSync(f))
