@@ -1,4 +1,4 @@
 collections:
   notes:
     output: false
-exclude: [README.md, build.mjs, docs]
+exclude: [README.md, build.mjs, docs, node_modules, package.json, package-lock.json, ui.js]

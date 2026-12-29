@@ -2,16 +2,23 @@
 <html lang="ru">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>IT 2027</title>
-<link rel="stylesheet" href="style.css">
-<header><strong>❖　IT 2027</strong><span>База знаний</span></header>
+<link rel="stylesheet" href="style.css?v=3">
+<header><strong>❖　IT 2027</strong><span id="scope">Открытая база</span><button id="theme">☼ Светлая</button></header>
 <main>
-<nav><input type="search" placeholder="Поиск по заметкам" aria-label="Поиск по заметкам"><div id="list"></div></nav>
-<article><div id="body"></div><footer><h3>Обратные ссылки</h3><div id="back"></div></footer></article>
-<aside><section><h3>Граф связей</h3><button>Развернуть</button></section>
-<svg viewBox="0 0 480 400" aria-label="Граф заметок"></svg>
-<p>Выберите узел, чтобы открыть заметку</p></aside>
+<nav><input type="search" placeholder="Поиск по базе" aria-label="Поиск">
+<select aria-label="Фильтр по тегу"><option value="">Все теги</option></select>
+<div id="list"></div></nav>
+<article><section><small id="crumb"></small><button id="star"></button></section><div id="body"></div>
+<footer><h3>Обратные ссылки</h3><div id="back"></div></footer></article>
+<aside><section><h3>Граф связей</h3><button id="expand">Развернуть</button></section>
+<div id="filters"></div>
+<svg id="map" viewBox="0 0 520 470" aria-label="Граф заметок"></svg>
+<div id="legend"></div>
+<h3>Недавно открытые</h3><div id="recent"></div>
+</aside>
 </main>
 <script src="data.js"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </html>
