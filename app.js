@@ -1,3 +1,15 @@
+// Jekyll renders collection documents before building data.js.
+// Convert supported blocks to the same text used by the local preview.
+for (const [name, content] of Object.entries(notes)) {
+  if (!content.startsWith('<h1')) continue
+  const doc = new DOMParser().parseFromString(content, 'text/html')
+  for (const a of doc.querySelectorAll('a')) a.replaceWith('['+a.textContent+']('+a.getAttribute('href')+')')
+  for (const code of doc.querySelectorAll('code')) code.replaceWith('`'+code.textContent+'`')
+  notes[name] = Array.from(doc.body.children, el => {
+    if (el.tagName === 'UL') return Array.from(el.children, li => '- '+li.textContent.trim()).join('\n')
+    return ({H1:'# ', H2:'## '}[el.tagName] || '') + el.textContent.trim()
+  }).join('\n\n')
+}
 const $ = selector => document.querySelector(selector)
 const names = Object.keys(notes)
 const links = name => [...notes[name].matchAll(/\[\[(.*?)\]\]/g)].map(m=>m[1])
