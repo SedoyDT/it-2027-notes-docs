@@ -1,0 +1,37 @@
+*{box-sizing:border-box}
+body{margin:0;background:#17181d;color:#d2d3df;font:16px/1.7 system-ui}
+header,section{display:flex;align-items:center;gap:24px}
+header{height:64px;padding:0 24px;border-bottom:1px solid #34353f}
+strong{color:#cebaff;font-size:19px}
+header span,aside p{color:#a5a5b8;font-size:14px}
+main{display:grid;grid-template-columns:240px 1fr 36%;min-height:calc(100vh - 64px)}
+nav,aside{background:#1d1e25;padding:24px 16px;min-width:0}
+input,button{font:inherit;font-size:14px;border:1px solid #41424e;border-radius:8px;background:#17181d;color:inherit;padding:8px 12px}
+input{width:100%;margin-bottom:22px}
+button{cursor:pointer}
+button:hover,nav a:hover,#back a:hover{background:#383442}
+a{color:#c4afff;text-underline-offset:4px}
+nav a,#back a{display:block;text-decoration:none;padding:7px 10px;border-radius:7px;font-size:14px;color:#c8c8d6}
+nav a:before,#back a:before{content:'◇';margin-right:9px;color:#9985cf}
+nav a.current{background:#39314f;color:#e1d6ff}
+article{padding:24px clamp(22px,3vw,64px);min-width:0;overflow-wrap:anywhere}
+h1,h2{color:#f4f3fa;line-height:1.25;letter-spacing:-.03em}
+h2{font-size:21px;margin-top:32px}
+h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b0abc4}
+li{margin-bottom:12px}
+ul{padding-left:22px}
+code{background:#2a3039;color:#8ce3ce;border-radius:5px;padding:3px 6px}
+footer{border-top:1px solid #393941;margin-top:36px;padding-top:12px}
+section{justify-content:space-between}
+aside{text-align:center}
+svg{width:100%;margin-top:20px;background:radial-gradient(#393942 1px,transparent 1px) 0 0/18px 18px}
+line{stroke:#505365;stroke-width:1.5}
+line.active{stroke:#aa8af4;stroke-width:2}
+circle{fill:#92decc;stroke:#1d1e25;stroke-width:4}
+text{fill:#ecebf6;font:16px system-ui;stroke:#1d1e25;stroke-width:5;paint-order:stroke;text-anchor:middle}
+.current circle,svg a:hover circle{fill:#c2a0ff;stroke:#51436c;stroke-width:8}
+.large{position:fixed;inset:0;overflow:auto}
+.large svg{height:75vh}
+@media(max-width:1050px){main{grid-template-columns:220px 1fr}nav{grid-row:span 2}svg{max-height:440px}}
+@media(max-width:680px){main{display:block}nav{padding:12px}input{margin:0}#list{display:flex;overflow:auto;white-space:nowrap}article{padding:12px 22px 24px}h1{font-size:28px}}
+svg a{pointer-events:bounding-box;cursor:pointer}line{pointer-events:none}

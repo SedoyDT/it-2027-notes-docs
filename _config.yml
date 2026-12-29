@@ -1,0 +1,4 @@
+collections:
+  notes:
+    output: false
+exclude: [README.md, build.mjs, docs]
